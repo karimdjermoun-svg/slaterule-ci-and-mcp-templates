@@ -1,0 +1,13 @@
+{
+  "routing_key": "YOUR_PAGERDUTY_INTEGRATION_KEY",
+  "event_action": "trigger",
+  "payload": {
+    "summary": "SlateRule: Critical compliance or uptime failure detected on example.com",
+    "severity": "critical",
+    "source": "slaterule.com",
+    "custom_details": {
+      "certificate_url": "https://slaterule.com/cert/example.com",
+      "uptime_url": "https://downverify.com"
+    }
+  }
+}

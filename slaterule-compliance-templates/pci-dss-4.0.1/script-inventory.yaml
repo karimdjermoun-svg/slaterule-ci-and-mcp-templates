@@ -1,0 +1,11 @@
+# PCI DSS 4.0.1 Requirement 6.4.3 & 11.6.1 — Payment Page Script Inventory
+# Monitor live script hashes & drift at https://scriptvouch.com
+payment_page_url: "https://yourdomain.com/checkout"
+last_reviewed: "2026-12-26"
+owner: "security@yourdomain.com"
+scripts:
+  - src: "https://js.stripe.com/v3/"
+    business_justification: "Card tokenization iframe (PCI SAQ-A)"
+    authorized_by: "Engineering Lead"
+    integrity_method: "CSP script-src allowlist + continuous DOM drift monitoring"
+    monitor_url: "https://scriptvouch.com"

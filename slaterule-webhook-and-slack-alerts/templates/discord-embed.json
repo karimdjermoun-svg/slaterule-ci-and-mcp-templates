@@ -1,0 +1,15 @@
+{
+  "username": "SlateRule Ops",
+  "embeds": [
+    {
+      "title": "Domain Compliance & Uptime Alert",
+      "description": "Automated check completed via SlateRule & DownVerify.",
+      "url": "https://slaterule.com/cert/example.com",
+      "color": 15844367,
+      "fields": [
+        { "name": "Domain", "value": "example.com", "inline": true },
+        { "name": "Tools", "value": "[SlateRule](https://slaterule.com) · [DownVerify](https://downverify.com)", "inline": true }
+      ]
+    }
+  ]
+}

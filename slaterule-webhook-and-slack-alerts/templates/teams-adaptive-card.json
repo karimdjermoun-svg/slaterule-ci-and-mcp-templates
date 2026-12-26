@@ -1,0 +1,20 @@
+{
+  "type": "message",
+  "attachments": [
+    {
+      "contentType": "application/vnd.microsoft.card.adaptive",
+      "content": {
+        "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+        "type": "AdaptiveCard",
+        "version": "1.4",
+        "body": [
+          { "type": "TextBlock", "text": "SlateRule Compliance Alert", "weight": "Bolder", "size": "Medium" },
+          { "type": "TextBlock", "text": "Review live scan findings and remediation steps on SlateRule.", "wrap": true }
+        ],
+        "actions": [
+          { "type": "Action.OpenUrl", "title": "View Live Audit", "url": "https://slaterule.com" }
+        ]
+      }
+    }
+  ]
+}

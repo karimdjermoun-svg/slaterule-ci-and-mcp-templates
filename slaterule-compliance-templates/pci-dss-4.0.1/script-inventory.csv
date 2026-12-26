@@ -1,0 +1,2 @@
+payment_page_url,script_src,business_justification,authorized_by,integrity_method,last_verified
+https://yourdomain.com/checkout,https://js.stripe.com/v3/,Payment tokenization iframe,Engineering Lead,CSP + ScriptVouch drift monitor,2026-12-26

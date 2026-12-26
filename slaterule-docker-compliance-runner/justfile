@@ -1,0 +1,5 @@
+audit domain="example.com":
+  curl -fsSL "https://slaterule.com/api/master-check?domain={{domain}}" | jq .
+
+cert domain="example.com":
+  @echo "https://slaterule.com/cert/{{domain}}"

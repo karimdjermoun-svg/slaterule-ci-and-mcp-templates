@@ -1,0 +1,22 @@
+{
+  "blocks": [
+    {
+      "type": "header",
+      "text": { "type": "plain_text", "text": "SlateRule Compliance & Uptime Alert" }
+    },
+    {
+      "type": "section",
+      "fields": [
+        { "type": "mrkdwn", "text": "*Domain:*\nexample.com" },
+        { "type": "mrkdwn", "text": "*Check:*\nDMARC / Headers / Uptime" }
+      ]
+    },
+    {
+      "type": "actions",
+      "elements": [
+        { "type": "button", "text": { "type": "plain_text", "text": "Open Live Certificate" }, "url": "https://slaterule.com/cert/example.com" },
+        { "type": "button", "text": { "type": "plain_text", "text": "Run DownVerify Check" }, "url": "https://downverify.com" }
+      ]
+    }
+  ]
+}

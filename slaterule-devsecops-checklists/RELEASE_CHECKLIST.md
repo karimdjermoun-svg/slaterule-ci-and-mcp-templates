@@ -1,0 +1,12 @@
+# Production Release Compliance Checklist (10-Pillar Gate)
+
+1. [ ] **Email Authentication:** DMARC `p=reject`, SPF `-all`, DKIM aligned ([DMARCPulse](https://getdmarcpulse.com))
+2. [ ] **HTTP Security Headers & TLS:** HSTS preload, CSP, X-Frame-Options ([BreachRate](https://breachrate.com))
+3. [ ] **EU EAA Accessibility:** WCAG 2.2 AA & Annex V statement ([EAAPulse](https://eaapulse.com))
+4. [ ] **PCI DSS 4.0.1 Scripts:** All payment-page scripts inventoried & monitored ([ScriptVouch](https://scriptvouch.com))
+5. [ ] **EU CRA SBOM:** CycloneDX/SPDX SBOM generated & scanned ([VeriSBOM](https://verisbom.com))
+6. [ ] **URL & Redirect Safety:** No open redirects or flagged external links ([URLTruth](https://urltruth.com))
+7. [ ] **Uptime & SLA Monitoring:** Live status & alerting configured ([DownVerify](https://downverify.com))
+8. [ ] **Proof & Attestation:** Audit evidence archived ([Proofwyn](https://proofwyn.com) / [SignetRoom](https://signetroom.com))
+9. [ ] **Domain Benchmark:** Compare vs top competitors ([SlateRule Compare](https://slaterule.com/compare))
+10. [ ] **Trust Badge:** Embed live Grade A SVG badge (`https://slaterule.com/badge/yourdomain.com.svg`)
