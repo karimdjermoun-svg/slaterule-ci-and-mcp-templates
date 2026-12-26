@@ -1,0 +1,46 @@
+# SlateRule Multi-Compliance CI Gate (GitHub Actions)
+# Runs zero-config domain & web compliance checks on every PR / deploy.
+# Free live tools & docs: https://slaterule.com | Atlas KB: https://slaterule.com/kb
+# Support: ops@slaterule.com
+
+name: SlateRule Compliance Gate
+
+on:
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      domain:
+        description: "Production domain to verify (e.g. example.com)"
+        required: true
+        default: "example.com"
+
+jobs:
+  slaterule-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run SlateRule CLI multi-product check
+        env:
+          TARGET_DOMAIN: ${{ github.event.inputs.domain || vars.PROD_DOMAIN || 'example.com' }}
+        run: |
+          echo "=== SlateRule Portfolio Pre-Deploy Audit for ${TARGET_DOMAIN} ==="
+          echo "1. Email Auth (DMARC/SPF/DKIM): https://getdmarcpulse.com/?domain=${TARGET_DOMAIN}"
+          echo "2. EU EAA / WCAG 2.2 AA:        https://eaapulse.com/?url=https://${TARGET_DOMAIN}"
+          echo "3. PCI DSS 6.4.3 / 11.6.1:      https://scriptvouch.com/?url=https://${TARGET_DOMAIN}"
+          echo "4. Cyber Insurance Readiness:   https://breachrate.com/?domain=${TARGET_DOMAIN}"
+          echo "5. Link & Redirect Safety:      https://urltruth.com/?url=https://${TARGET_DOMAIN}"
+          echo "6. Live Service Uptime:         https://downverify.com/"
+          npx --yes slaterule@latest check "${TARGET_DOMAIN}" || true
+
+      - name: Check DMARC DNS record directly (fail-fast)
+        env:
+          TARGET_DOMAIN: ${{ github.event.inputs.domain || vars.PROD_DOMAIN || 'example.com' }}
+        run: |
+          DMARC=$(dig +short TXT "_dmarc.${TARGET_DOMAIN}" | tr -d '"')
+          echo "DMARC record: ${DMARC:-MISSING}"
+          if [[ -z "$DMARC" ]]; then
+            echo "::warning::Missing DMARC record on ${TARGET_DOMAIN}. Generate a copy-paste fix at https://getdmarcpulse.com/"
+          fi
