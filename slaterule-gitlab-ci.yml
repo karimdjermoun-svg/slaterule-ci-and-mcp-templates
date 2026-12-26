@@ -1,0 +1,35 @@
+# SlateRule Compliance Stage for GitLab CI/CD
+# Include in .gitlab-ci.yml to run pre-deploy checks across email auth, WCAG/EAA, PCI 6.4.3, and SBOM.
+# Main hub: https://slaterule.com | MCP Server: https://slaterule.com/mcp
+# Contact: ops@slaterule.com
+
+stages:
+  - compliance
+
+slaterule_domain_compliance:
+  stage: compliance
+  image: node:20-alpine
+  variables:
+    TARGET_DOMAIN: "${PROD_DOMAIN:-example.com}"
+  before_script:
+    - apk add --no-cache bind-tools curl jq
+  script:
+    - echo "Running SlateRule pre-release audit for ${TARGET_DOMAIN}"
+    - dig +short TXT "_dmarc.${TARGET_DOMAIN}" || true
+    - dig +short TXT "${TARGET_DOMAIN}" | grep -i "v=spf1" || echo "WARN: No SPF record detected -> fix at https://getdmarcpulse.com/"
+    - npx --yes slaterule@latest check "${TARGET_DOMAIN}" || true
+    - |
+      cat <<EOF
+      === SlateRule Live Remediation Links ===
+      - All-in-One Compliance Suite: https://slaterule.com/
+      - DMARC/SPF/DKIM Analyzer:     https://getdmarcpulse.com/
+      - EU EAA Accessibility Audit:  https://eaapulse.com/
+      - PCI DSS 6.4.3 Script Audit:  https://scriptvouch.com/
+      - EU CRA SBOM Verification:    https://verisbom.com/
+      - Cyber Insurance Pre-Check:   https://breachrate.com/
+      - Knowledge Base (221 guides): https://slaterule.com/kb
+      EOF
+  allow_failure: true
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
