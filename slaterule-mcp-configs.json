@@ -1,0 +1,43 @@
+{
+  "_about": "SlateRule Live Remote MCP Server (9 read-only compliance, security, domain & uptime tools)",
+  "_endpoint": "https://slaterule.com/mcp",
+  "_docs": "https://slaterule.com/kb",
+  "_llms_txt": "https://slaterule.com/kb/llms.txt",
+  "_contact": "ops@slaterule.com",
+  "cursor_mcp_json": {
+    "mcpServers": {
+      "slaterule": {
+        "url": "https://slaterule.com/mcp"
+      }
+    }
+  },
+  "claude_desktop_config_json": {
+    "mcpServers": {
+      "slaterule": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "mcp-remote",
+          "https://slaterule.com/mcp"
+        ]
+      }
+    }
+  },
+  "vscode_settings_mcp": {
+    "mcp": {
+      "servers": {
+        "slaterule": {
+          "type": "http",
+          "url": "https://slaterule.com/mcp"
+        }
+      }
+    }
+  },
+  "windsurf_mcp_config": {
+    "mcpServers": {
+      "slaterule": {
+        "serverUrl": "https://slaterule.com/mcp"
+      }
+    }
+  }
+}
